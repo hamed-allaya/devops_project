@@ -1,6 +1,6 @@
 pipeline {
   agent any
-  tools { maven 'maven3'; jdk 'jdk17' }
+  tools { maven 'maven3'; jdk 'jdk21' }
   stages {
     stage('Checkout') { steps { checkout scm } }
     stage('Build')    { steps { dir('backend') { sh 'mvn clean package -DskipTests' } } }
