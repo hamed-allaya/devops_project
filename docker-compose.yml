@@ -2,6 +2,7 @@ services:
   mysql:
     image: mysql:8.0
     container_name: mysql_db
+    restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: test_db
@@ -17,6 +18,7 @@ services:
     build: ./backend
     image: hamed2027/hamedallaya_3cacc2_devopsproject_backend:latest
     container_name: backend
+    restart: unless-stopped
     depends_on:
       mysql:
         condition: service_healthy
@@ -31,6 +33,7 @@ services:
     build: ./frontend
     image: hamed2027/hamedallaya_3cacc2_devopsproject_frontend:latest
     container_name: frontend
+    restart: unless-stopped
     depends_on:
       - backend
     ports:
