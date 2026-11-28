@@ -5,5 +5,25 @@ pipeline {
     stage('Checkout') { steps { checkout scm } }
     stage('Build')    { steps { dir('backend') { sh 'mvn clean package -DskipTests' } } }
     stage('Test')     { steps { dir('backend') { sh 'mvn test' } } }
+    stage('SonarQube') {
+      steps {
+        dir('backend') {
+          withSonarQubeEnv('sonar-server') {
+            sh 'mvn sonar:sonar -Dsonar.projectKey=devops_project -Dsonar.projectName=devops_project'
+          }
+        }
+      }
+    }
+    stage('Docker Build') { steps { sh 'docker compose -p projet build' } }
+    stage('Docker Push') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-cred',
+            usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
+          sh 'echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin'
+          sh 'docker compose -p projet push backend frontend'
+        }
+      }
+    }
+    stage('Deploy') { steps { sh 'docker compose -p projet up -d' } }
   }
 }
