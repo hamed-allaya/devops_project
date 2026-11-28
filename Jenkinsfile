@@ -9,7 +9,7 @@ pipeline {
       steps {
         dir('backend') {
           withSonarQubeEnv('sonar-server') {
-            sh 'mvn sonar:sonar -Dsonar.projectKey=devops_project -Dsonar.projectName=devops_project'
+            sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=devops_project -Dsonar.projectName=devops_project'
           }
         }
       }
