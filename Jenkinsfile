@@ -24,6 +24,12 @@ pipeline {
         }
       }
     }
-    stage('Deploy') { steps { sh 'docker compose -p projet up -d' } }
+    stage('Deploy Kubernetes') {
+      steps {
+        sh 'kubectl apply -f k8s/k8s.yaml'
+        sh 'kubectl rollout restart deployment/backend deployment/frontend'
+        sh 'kubectl rollout status deployment/frontend --timeout=180s'
+      }
+    }
   }
 }
